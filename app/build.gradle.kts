@@ -3,13 +3,13 @@ plugins {
 }
 
 android {
-    namespace = "com.example.poople"
+    namespace = "com.example.comple"
     compileSdk {
         version = release(37)
     }
 
     defaultConfig {
-        applicationId = "com.example.poople"
+        applicationId = "com.example.comple"
         minSdk = 24
         targetSdk = 37
         versionCode = 1
@@ -29,6 +29,10 @@ android {
         sourceCompatibility = JavaVersion.VERSION_11
         targetCompatibility = JavaVersion.VERSION_11
     }
+
+    buildFeatures {
+        viewBinding = true
+    }
 }
 
 dependencies {
@@ -39,4 +43,8 @@ dependencies {
     testImplementation(libs.junit)
     androidTestImplementation(libs.espresso.core)
     androidTestImplementation(libs.ext.junit)
+    val navVersion = "2.10.2"
+
+    implementation("androidx.navigation:navigation-fragment:$navVersion")
+    implementation("androidx.navigation:navigation-ui:$navVersion")
 }

@@ -14,8 +14,8 @@
 
 | Task | Description | Assigned To | Status |
 |------|-------------|-------------|--------|
-| 1 | Game Architecture | All Members | Not Started |
-| 1.5 | Word Validation & Word List | Vanzel | Not Started |
+| 1 | Game Architecture | Vanzel | IN PROGRESS |
+| 1.5 | Word Validation & Word List | Vanzel | IN PROGRESS |
 | 2 | Starter UI & Game Logic | Jayden, Jaclyn, Rowan | Not Started |
 | 3 | Persistence & Statistics | Jayden, Jaclyn | Not Started |
 | 4 | Integration & Testing | Vanzel, Rowan | Not Started |
@@ -30,20 +30,36 @@
 
 ---
 
-### Entry 1 — YYYY-MM-DD
+### Entry 1 — 2026-11-18
+
+**Developer(s):**
+Vanzel
+
+**Task(s) Worked On:**
+Created basic app structure, Created screen Fragments, setup nav_graph, created word list draft
+
+**Challenges Encountered:**
+- N/A
+
+**Testing & Verification:**
+- App runs w/o crashing
+
+**Next Steps:**
+- Basic UI implementation
+
+---
+
+### Entry 2 — YYYY-MM-DD
 
 **Developer(s):**
 
 **Task(s) Worked On:**
 
 **Challenges Encountered:**
--
 
 **Testing & Verification:**
--
 
 **Next Steps:**
--
 
 ---
 
@@ -51,8 +67,8 @@
 
 | Milestone | Completion Date | Status |
 |-----------|-----------------|--------|
-| Project Architecture Established | TBD | Pending |
-| Word List & Validation Implemented | TBD | Pending |
+| Project Architecture Established | 11-18-2026 | COMPLETE |
+| Word List & Validation Implemented | TBD | IN PROGRESS |
 | Core Game Functional | TBD | Pending |
 | Room Database Integrated | TBD | Pending |
 | Integration Testing Completed | TBD | Pending |

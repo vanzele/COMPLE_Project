@@ -1,6 +1,62 @@
 <resources>
     <string name="app_name">COMPLE</string>
-    <!-- TODO: Remove or change this placeholder text -->
     <string name="hello_blank_fragment">Hello blank fragment</string>
-    <string name="main_menu_title">COMPLE</string>
+
+    <string name="welcome_title">Welcome to COMPLE!</string>
+    <string name="welcome_description">Change one letter at a time and find your way to the target word!</string>
+    <string name="play_game">PLAY GAME</string>
+    <string name="how_to_play">HOW TO PLAY</string>
+    <string name="statistics">STATISTICS</string>
+
+    <string name="game_difficulty">Difficulty: Easy</string>
+    <string name="game_moves">Moves: 0</string>
+    <string name="start_word">START WORD</string>
+    <string name="target_word">TARGET WORD</string>
+    <string name="word_ladder">YOUR WORD LADDER</string>
+    <string name="game_word_placeholder">_ _ _ _</string>
+    <string name="enter_next_word">Enter your next word:</string>
+    <string name="word_input_hint">Type a word...</string>
+    <string name="submit_word">SUBMIT</string>
+
+
+    <string name="help_title">How to Play</string>
+    <string name="help_description">Learn how to solve a word ladder!</string>
+
+    <string name="help_step_one_title">1. Start with a word</string>
+    <string name="help_step_one_description">You will be given a starting word and a target word.</string>
+
+    <string name="help_step_two_title">2. Change one letter</string>
+    <string name="help_step_two_description">Change exactly one letter to create a new word.</string>
+
+    <string name="help_step_three_title">3. Use valid words</string>
+    <string name="help_step_three_description">Every word you enter must be a valid English word.</string>
+
+    <string name="help_step_four_title">4. Reach the target</string>
+    <string name="help_step_four_description">Keep changing one letter at a time until you reach the target word.</string>
+
+    <string name="help_example_title">Example</string>
+    <string name="help_example_words">CAME → CAMP → COMP</string>
+    <string name="help_example_description">Each word differs from the previous word by exactly one letter.</string>
+
+    <string name="result_win_title">You Won!</string>
+    <string name="result_message">Congratulations! You completed the word ladder!</string>
+    <string name="result_summary_title">YOUR RESULTS</string>
+    <string name="result_start_word">Starting Word</string>
+    <string name="result_target_word">Target Word</string>
+    <string name="result_total_moves">Total Moves</string>
+    <string name="result_moves_placeholder">0</string>
+    <string name="play_again">PLAY AGAIN</string>
+    <string name="main_menu">MAIN MENU</string>
+
+    <string name="statistics_title">Your Statistics</string>
+    <string name="statistics_description">Track your word ladder progress!</string>
+    <string name="games_played">Games Played</string>
+    <string name="games_won">Games Won</string>
+    <string name="win_rate">Win Rate</string>
+    <string name="best_streak">Best Streak</string>
+    <string name="average_moves">Average Moves</string>
+    <string name="statistics_zero">0</string>
+    <string name="statistics_zero_percent">0%</string>
+    <string name="statistics_zero_decimal">0.0</string>
+
 </resources>

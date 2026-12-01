@@ -1,13 +1,72 @@
 <?xml version="1.0" encoding="utf-8"?>
-<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+<LinearLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:gravity="center"
+    android:padding="32dp"
+    android:background="#F3F1EA"
     tools:context=".MainMenuFragment">
 
     <TextView
         android:layout_width="match_parent"
-        android:layout_height="match_parent"
-        android:text="@string/main_menu_title" />
+        android:layout_height="wrap_content"
+        android:text="@string/welcome_title"
+        android:textSize="30sp"
+        android:textStyle="bold"
+        android:textColor="#283B5B"
+        android:gravity="center"
+        android:layout_marginBottom="12dp" />
 
-</FrameLayout>
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="@string/welcome_description"
+        android:textSize="16sp"
+        android:textColor="#456B91"
+        android:gravity="center"
+        android:layout_marginBottom="48dp" />
+
+    <com.google.android.material.button.MaterialButton
+        android:id="@+id/playGameButton"
+        android:layout_width="match_parent"
+        android:layout_height="60dp"
+        android:text="@string/play_game"
+        android:textSize="16sp"
+        android:textStyle="bold"
+        android:textColor="@android:color/white"
+        app:backgroundTint="#283B5B"
+        app:cornerRadius="12dp"
+        android:layout_marginBottom="16dp" />
+
+    <com.google.android.material.button.MaterialButton
+        android:id="@+id/helpButton"
+        android:layout_width="match_parent"
+        android:layout_height="60dp"
+        android:text="@string/how_to_play"
+        android:textSize="16sp"
+        android:textStyle="bold"
+        android:textColor="#283B5B"
+        app:backgroundTint="#FFFFFF"
+        app:strokeColor="#456B91"
+        app:strokeWidth="2dp"
+        app:cornerRadius="12dp"
+        android:layout_marginBottom="16dp" />
+
+    <com.google.android.material.button.MaterialButton
+        android:id="@+id/statsButton"
+        android:layout_width="match_parent"
+        android:layout_height="60dp"
+        android:text="@string/statistics"
+        android:textSize="16sp"
+        android:textStyle="bold"
+        android:textColor="#283B5B"
+        app:backgroundTint="#FFFFFF"
+        app:strokeColor="#456B91"
+        app:strokeWidth="2dp"
+        app:cornerRadius="12dp" />
+
+</LinearLayout>

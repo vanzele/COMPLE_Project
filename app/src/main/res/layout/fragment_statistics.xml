@@ -17,6 +17,7 @@
         android:padding="24dp">
 
         <TextView
+            android:id="@+id/statistics_title"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:text="@string/statistics_title"
@@ -27,6 +28,7 @@
             android:layout_marginBottom="8dp" />
 
         <TextView
+            android:id="@+id/statistics_description"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:text="@string/statistics_description"
@@ -44,6 +46,7 @@
             android:layout_marginBottom="12dp">
 
             <TextView
+                android:id="@+id/games_played"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:text="@string/games_played"
@@ -70,6 +73,7 @@
             android:layout_marginBottom="12dp">
 
             <TextView
+                android:id="@+id/games_won"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:text="@string/games_won"
@@ -96,6 +100,7 @@
             android:layout_marginBottom="12dp">
 
             <TextView
+                android:id="@+id/win_rate"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:text="@string/win_rate"
@@ -122,6 +127,7 @@
             android:layout_marginBottom="12dp">
 
             <TextView
+                android:id="@+id/best_streak"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:text="@string/best_streak"
@@ -148,6 +154,7 @@
             android:layout_marginBottom="24dp">
 
             <TextView
+                android:id="@+id/average_moves"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:text="@string/average_moves"

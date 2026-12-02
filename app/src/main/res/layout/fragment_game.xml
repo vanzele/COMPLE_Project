@@ -18,6 +18,7 @@
         android:layout_marginBottom="16dp">
 
         <TextView
+            android:id="@+id/game_difficulty"
             android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:layout_weight="1"
@@ -27,6 +28,7 @@
             android:textStyle="bold" />
 
         <TextView
+            android:id="@+id/game_moves"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:text="@string/game_moves"
@@ -37,6 +39,7 @@
     </LinearLayout>
 
     <TextView
+        android:id="@+id/start_word"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:text="@string/start_word"
@@ -57,6 +60,7 @@
         android:layout_marginBottom="12dp" />
 
     <TextView
+        android:id="@+id/word_ladder"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:text="@string/word_ladder"
@@ -81,6 +85,7 @@
             android:padding="8dp">
 
             <TextView
+                android:id="@+id/game_word_placeholder"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:text="@string/game_word_placeholder"
@@ -96,6 +101,7 @@
     </ScrollView>
 
     <TextView
+        android:id="@+id/target_word"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:text="@string/target_word"
@@ -117,6 +123,7 @@
         android:layout_marginBottom="12dp" />
 
     <TextView
+        android:id="@+id/enter_next_word"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:text="@string/enter_next_word"
@@ -134,6 +141,7 @@
         android:singleLine="true"
         android:padding="12dp"
         android:background="@android:drawable/edit_text"
+        android:importantForAutofill="no"
         android:layout_marginBottom="12dp" />
 
     <com.google.android.material.button.MaterialButton

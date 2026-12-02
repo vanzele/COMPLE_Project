@@ -28,6 +28,7 @@
             android:layout_marginBottom="12dp" />
 
         <TextView
+            android:id="@+id/result_message"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:text="@string/result_message"
@@ -45,6 +46,7 @@
             android:layout_marginBottom="32dp">
 
             <TextView
+                android:id="@+id/result_summary_title"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:text="@string/result_summary_title"
@@ -54,6 +56,7 @@
                 android:layout_marginBottom="20dp" />
 
             <TextView
+                android:id="@+id/result_start_word"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:text="@string/result_start_word"
@@ -71,6 +74,7 @@
                 android:layout_marginBottom="16dp" />
 
             <TextView
+                android:id="@+id/result_target_word"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:text="@string/result_target_word"
@@ -88,6 +92,7 @@
                 android:layout_marginBottom="16dp" />
 
             <TextView
+                android:id="@+id/result_total_moves"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:text="@string/result_total_moves"
@@ -101,8 +106,25 @@
                 android:text="@string/result_moves_placeholder"
                 android:textColor="#283B5B"
                 android:textSize="22sp"
-                android:textStyle="bold" />
+                android:textStyle="bold"
+                android:layout_marginBottom="16dp" />
 
+            <TextView
+                android:id="@+id/result_best_moves"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="@string/result_best_moves"
+                android:textColor="#555555"
+                android:textSize="14sp" />
+
+            <TextView
+                android:id="@+id/bestMovesText"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="@string/best_moves_placeholder"
+                android:textColor="#283B5B"
+                android:textSize="22sp"
+                android:textStyle="bold" />
         </LinearLayout>
 
         <com.google.android.material.button.MaterialButton

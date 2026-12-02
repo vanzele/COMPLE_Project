@@ -6,8 +6,7 @@
 - **Repository:** https://github.com/vanzele/COMPLE_Project
 - **Team:** Vanzel Essien, Jaclyn Pham, Jayden Danquah, Rowan Sharwood
 - **Platform:** Android (Java)
-- **Last Updated:** YYYY-MM-DD
-
+- **Last Updated:** 2026-12-02
 ---
 
 ## Development Progress
@@ -16,7 +15,7 @@
 |------|-------------|-------------|--------|
 | 1 | Game Architecture | Vanzel | IN PROGRESS |
 | 1.5 | Word Validation & Word List | Vanzel | IN PROGRESS |
-| 2 | Starter UI & Game Logic | Jayden, Jaclyn, Rowan | Not Started |
+| 2 | Starter UI & Game Logic | Jayden, Jaclyn, Rowan | IN PROGRESS |
 | 3 | Persistence & Statistics | Jayden, Jaclyn | Not Started |
 | 4 | Integration & Testing | Vanzel, Rowan | Not Started |
 | 5 | UI Polishing | Jaclyn | Not Started |
@@ -49,18 +48,22 @@ Created basic app structure, Created screen Fragments, setup nav_graph, created 
 
 ---
 
-### Entry 2 — YYYY-MM-DD
+### Entry 2 — 2026-12-30
 
 **Developer(s):**
+Jaclyn
 
 **Task(s) Worked On:**
+Created UI for main menu, game, help, stats, and results (subject to change). Added tool bar for title
 
 **Challenges Encountered:**
+- N/A
 
 **Testing & Verification:**
+- App runs w/o crashing
 
 **Next Steps:**
-
+- Update navigation to get to each screen. Add a bottom nav bar.
 ---
 
 ## Major Milestones

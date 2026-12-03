@@ -1,13 +1,13 @@
 <resources>
     <string name="app_name">COMPLE</string>
     <string name="hello_blank_fragment">Hello blank fragment</string>
-    <!-- - fragment_main_menu  -->
+    <!--- fragment_main_menu  -->
     <string name="welcome_title">Welcome to COMPLE!</string>
     <string name="welcome_description">Change one letter at a time and find your way to the target word!</string>
     <string name="play_game">PLAY GAME</string>
     <string name="how_to_play">HOW TO PLAY</string>
     <string name="statistics">STATISTICS</string>
-    <!-- - fragment_game  -->
+    <!--- fragment_game  -->
     <string name="game_difficulty">Difficulty: Easy</string>
     <string name="game_moves">Moves: 0</string>
     <string name="start_word">START WORD</string>
@@ -17,7 +17,7 @@
     <string name="enter_next_word">Enter your next word:</string>
     <string name="word_input_hint">Type a word...</string>
     <string name="submit_word">SUBMIT</string>
-    <!-- - fragment_help  -->
+    <!--- fragment_help  -->
     <string name="help_title">How to Play</string>
     <string name="help_description">Learn how to solve a word ladder!</string>
     <string name="help_step_one_title">1. Start with a word</string>
@@ -31,7 +31,7 @@
     <string name="help_example_title">Example</string>
     <string name="help_example_words">CAME → CAMP → COMP</string>
     <string name="help_example_description">Each word differs from the previous word by exactly one letter.</string>
-    <!-- - fragment_results  -->
+    <!--- fragment_results  -->
     <string name="result_win_title">You Won!</string>
     <string name="result_message">Congratulations! You completed the word ladder!</string>
     <string name="result_summary_title">YOUR RESULTS</string>
@@ -43,7 +43,7 @@
     <string name="best_moves_placeholder">0</string>
     <string name="play_again">PLAY AGAIN</string>
     <string name="main_menu">MAIN MENU</string>
-    <!-- - fragment_statistics  -->
+    <!--- fragment_statistics  -->
     <string name="statistics_title">Your Statistics</string>
     <string name="statistics_description">Track your word ladder progress!</string>
     <string name="games_played">Games Played</string>
@@ -54,4 +54,8 @@
     <string name="statistics_zero">0</string>
     <string name="statistics_zero_percent">0%</string>
     <string name="statistics_zero_decimal">0.0</string>
+    <!--- bottom_nav_menu -->
+    <string name="bottom_nav_help_item">Help</string>
+    <string name="bottom_nav_game_item">Game</string>
+    <string name="bottom_nav_stats_item">Statistics</string>
 </resources>

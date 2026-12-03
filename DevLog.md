@@ -81,6 +81,26 @@ Jayden
 - Ran app and verified buttons on each fragment navigate to designated destinations
 
 **Next Steps:**
+- Implement bottom navigation
+- Begin implementing game logic
+---
+
+### Entry 4 — 2026-12-03
+
+**Developer(s):**
+Jayden
+
+**Task(s) Worked On:**
+- Added bottom navigation bar
+- Added navigation controller to MainActivity
+
+**Challenges Encountered:**
+- N/A
+
+**Testing & Verification:**
+- Ran app and verified menu buttons navigate to designated fragments
+
+**Next Steps:**
 - Begin implementing game logic
 ---
 

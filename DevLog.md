@@ -45,10 +45,9 @@ Created basic app structure, Created screen Fragments, setup nav_graph, created 
 
 **Next Steps:**
 - Basic UI implementation
-
 ---
 
-### Entry 2 — 2026-12-30
+### Entry 2 — 2026-11-30
 
 **Developer(s):**
 Jaclyn
@@ -64,6 +63,25 @@ Created UI for main menu, game, help, stats, and results (subject to change). Ad
 
 **Next Steps:**
 - Update navigation to get to each screen. Add a bottom nav bar.
+---
+
+### Entry 3 — 2026-12-01
+
+**Developer(s):**
+Jayden
+
+**Task(s) Worked On:**
+- Added IDs to views in XML layouts
+- Constructed navigation logic between menu, game, results, and statistics fragments using onClickListeners
+
+**Challenges Encountered:**
+- N/A
+
+**Testing & Verification:**
+- Ran app and verified buttons on each fragment navigate to designated destinations
+
+**Next Steps:**
+- Begin implementing game logic
 ---
 
 ## Major Milestones

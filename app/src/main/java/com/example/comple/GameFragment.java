@@ -8,10 +8,15 @@ import android.view.ViewGroup;
 import android.view.inputmethod.EditorInfo;
 import android.widget.TextView;
 import android.widget.Toast;
+import java.util.Scanner;
+import android.util.Log;
+import android.content.SharedPreferences;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.fragment.app.Fragment;
+import androidx.navigation.fragment.NavHostFragment;
+
 
 import com.example.comple.databinding.FragmentGameBinding;
 
@@ -33,6 +38,10 @@ public class GameFragment extends Fragment {
     private final String targetWord = "CODE";
 
     private int guessCount = 0;
+    private int minimumMoves = -1;
+    private boolean gameFinished = false;
+    private String wordHistory = "";
+
 
     private Set<String> dictionary = new HashSet<>();
     private ArrayList<String> startingWords = new ArrayList<>();
@@ -54,7 +63,7 @@ public class GameFragment extends Fragment {
         super.onViewCreated(view, savedInstanceState);
 
         // Load the dictionary and begin a random puzzle.
-        startGame();
+        startGame(savedInstanceState != null);
 
         // Allow submission using the keyboard Done button.
         binding.wordInput.setOnEditorActionListener((v, actionId, event) -> {
@@ -70,6 +79,7 @@ public class GameFragment extends Fragment {
     }
 
     // Load four-letter words from a local text file.
+    @NonNull
     private ArrayList<String> loadWords(String fileName) {
 
         ArrayList<String> words = new ArrayList<>();
@@ -97,15 +107,14 @@ public class GameFragment extends Fragment {
     }
 
     // Initialize a new Easy difficulty puzzle.
-    private void startGame() {
+    private void startGame(boolean isRecreation) {
 
         // Load the acceptable words and possible starting words.
         dictionary = new HashSet<>(loadWords("words.txt"));
         startingWords = loadWords("code_starts.txt");
 
         // Remove invalid starting words.
-        startingWords.removeIf(word ->
-                !dictionary.contains(word) || word.equals(targetWord));
+        startingWords.removeIf(word -> !dictionary.contains(word) || word.equals(targetWord));
 
         // Stop if the required files or words are missing.
         if (!dictionary.contains(targetWord) || startingWords.isEmpty()) {
@@ -114,17 +123,43 @@ public class GameFragment extends Fragment {
             return;
         }
 
-        // Randomly choose a starting word.
-        int randomIndex = random.nextInt(startingWords.size());
 
+        // Check whether the player requested a new puzzle
+        boolean newGame = getArguments() != null && getArguments().getBoolean("newGame", false);
+
+        if (newGame && !isRecreation) {
+            clearProgress();
+        } else if (loadProgress()) {
+            return;
+        }
+
+        // Randomly choose a starting word.
+        String previousWord = "";
+
+        if (getArguments() != null) {
+            previousWord = getArguments().getString("previousWord", "");
+        }
+
+        if (startingWords.size() > 1) {
+            startingWords.remove(previousWord);
+        }
+
+        int randomIndex = random.nextInt(startingWords.size());
         startingWord = startingWords.get(randomIndex);
+
         currentWord = startingWord;
         guessCount = 0;
+        wordHistory = "";
+        minimumMoves = getMinimumMoves(startingWord);
+        gameFinished = false;
 
         // Display the starting and target words.
         binding.startWordText.setText(startingWord);
         binding.targetWordText.setText(targetWord);
-        binding.gameWordPlaceholder.setText(startingWord);
+
+        // Display the starting word in the ladder.
+        binding.wordLadderContainer.removeAllViews();
+        addWordToHistory(startingWord);
 
         // Clear previous gameplay information.
         binding.wordLadderContainer.removeAllViews();
@@ -136,6 +171,11 @@ public class GameFragment extends Fragment {
 
     // Validate the player's submitted word.
     private void submitGuess() {
+
+
+        if (gameFinished || currentWord == null) {
+            return;
+        }
 
         String newWord = binding.wordInput.getText()
                 .toString()
@@ -163,16 +203,33 @@ public class GameFragment extends Fragment {
         // Accept the guess.
         currentWord = newWord;
         guessCount++;
+        wordHistory += newWord + ",";
 
         updateGuessCount();
         addWordToHistory(newWord);
 
         binding.wordInput.setText("");
 
+        saveProgress();
+
         // Check whether the player reached the target.
+
         if (currentWord.equals(targetWord)) {
-            showMessage(R.string.game_complete);
+
+            gameFinished = true;
             binding.submitWordButton.setEnabled(false);
+            saveGameStats();
+            clearProgress();
+
+            Bundle results = new Bundle();
+
+            results.putString("startingWord", startingWord);
+            results.putString("targetWord", targetWord);
+            results.putInt("guessCount", guessCount);
+            results.putInt("minimumMoves", minimumMoves);
+
+
+            NavHostFragment.findNavController(this).navigate(R.id.action_gameFragment_to_resultsFragment, results);
         }
     }
 
@@ -204,6 +261,143 @@ public class GameFragment extends Fragment {
                 Toast.LENGTH_SHORT
         ).show();
     }
+
+    // Get the minimum required moves for the starting word
+    private int getMinimumMoves(String startingWord) {
+
+        try {
+            Scanner scanner = new Scanner(requireContext().getAssets().open("code_min_moves.txt"));
+
+            while (scanner.hasNextLine()) {
+                String line = scanner.nextLine();
+                String[] parts = line.split(",");
+
+                if (parts.length == 2 && parts[0].trim().equalsIgnoreCase(startingWord)) {
+
+                    int moves = Integer.parseInt(parts[1].trim());
+                    scanner.close();
+                    return moves;
+                }
+            }
+
+            scanner.close();
+
+        } catch (Exception e) {
+            Log.e("GameFragment", "Could not load minimum moves", e);
+        }
+
+        return -1;
+    }
+
+    //Save the Game stats of the player
+    private void saveGameStats() {
+
+        SharedPreferences prefs = requireContext().getSharedPreferences("GameStats", 0);
+
+        int gamesWon = prefs.getInt("gamesWon", 0);
+        int totalMoves = prefs.getInt("totalMoves", 0);
+        int bestMoves = prefs.getInt("bestMoves", 0);
+
+        gamesWon++;
+        totalMoves += guessCount;
+
+        if (bestMoves == 0 || guessCount < bestMoves) {
+            bestMoves = guessCount;
+        }
+
+        SharedPreferences.Editor editor = prefs.edit();
+
+        editor.putInt("gamesWon", gamesWon);
+        editor.putInt("totalMoves", totalMoves);
+        editor.putInt("bestMoves", bestMoves);
+
+
+        // Count games completed in the minimum moves
+        int perfectGames = prefs.getInt("perfectGames", 0);
+
+        if (minimumMoves >= 0 && guessCount == minimumMoves) {
+            perfectGames++;
+        }
+
+        editor.putInt("perfectGames", perfectGames);
+
+
+        editor.apply();
+    }
+
+    // Saves game progress for when the app is reopened
+    private void saveProgress() {
+
+        SharedPreferences prefs = requireContext().getSharedPreferences("GameProgress", 0);
+
+        SharedPreferences.Editor editor = prefs.edit();
+
+        editor.putString("startingWord", startingWord);
+        editor.putString("currentWord", currentWord);
+        editor.putInt("guessCount", guessCount);
+        editor.putString("wordHistory", wordHistory);
+
+        editor.apply();
+    }
+
+    // Loads game progress when the app is reopened
+    private boolean loadProgress() {
+
+        SharedPreferences prefs = requireContext().getSharedPreferences("GameProgress", 0);
+
+        if (!prefs.contains("startingWord")) {
+            return false;
+        }
+
+        startingWord = prefs.getString("startingWord", "");
+        currentWord = prefs.getString("currentWord", "");
+        guessCount = prefs.getInt("guessCount", 0);
+        wordHistory = prefs.getString("wordHistory", "");
+
+        // Check that the saved puzzle is still valid
+        if (!startingWords.contains(startingWord) || !dictionary.contains(currentWord)) {
+            clearProgress();
+            return false;
+        }
+
+        // Restore the puzzle information
+        binding.startWordText.setText(startingWord);
+        binding.targetWordText.setText(targetWord);
+
+        binding.wordLadderContainer.removeAllViews();
+
+        addWordToHistory(startingWord);
+
+        if (!wordHistory.isEmpty()) {
+            String[] words = wordHistory.split(",");
+
+            for (String word : words) {
+                addWordToHistory(word);
+            }
+        }
+
+        updateGuessCount();
+        binding.wordInput.setText("");
+        binding.submitWordButton.setEnabled(true);
+        gameFinished = false;
+
+        minimumMoves = getMinimumMoves(startingWord);
+
+        return true;
+    }
+
+    // Clears game progress after each game
+    private void clearProgress() {
+
+        SharedPreferences prefs = requireContext().getSharedPreferences("GameProgress", 0);
+
+        prefs.edit().clear().apply();
+    }
+
+
+
+
+
 
     @Override
     public void onDestroyView() {

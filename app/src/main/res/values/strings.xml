@@ -52,7 +52,7 @@
     <string name="statistics_description">Track your word ladder progress!</string>
     <string name="games_played">Games Played</string>
     <string name="games_won">Games Won</string>
-    <string name="win_rate">Win Rate</string>
+    <string name="win_rate">Perfect Games</string>
     <string name="best_streak">Best Streak</string>
     <string name="average_moves">Average Moves</string>
     <string name="statistics_zero">0</string>
@@ -70,6 +70,6 @@
     <string name="invalid_one_letter">You must change exactly one letter.</string>
     <string name="game_complete">Congratulations! You completed the puzzle!</string>
     <string name="game_moves_format">Moves: %1$d</string>
-    <string name="word_list_load_error">Unable to load the word list.</string>>
+    <string name="word_list_load_error">Unable to load the word list.</string>
 
 </resources>

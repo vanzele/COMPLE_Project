@@ -44,7 +44,6 @@ gone
 hard
 hare
 harm
-hart
 hate
 have
 here
@@ -63,7 +62,6 @@ life
 like
 lime
 line
-lise
 list
 live
 lose
@@ -99,7 +97,6 @@ rare
 rate
 rice
 rich
-rico
 rise
 risk
 roll

@@ -138,6 +138,7 @@
         android:layout_height="wrap_content"
         android:hint="@string/word_input_hint"
         android:inputType="textCapCharacters"
+        android:imeOptions="actionDone"
         android:singleLine="true"
         android:padding="12dp"
         android:background="@android:drawable/edit_text"

@@ -10,33 +10,40 @@
     android:padding="20dp"
     tools:context=".GameFragment">
 
-    <LinearLayout
+    <FrameLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:orientation="horizontal"
-        android:gravity="center_vertical"
         android:layout_marginBottom="16dp">
 
-        <TextView
-            android:id="@+id/game_difficulty"
-            android:layout_width="0dp"
-            android:layout_height="wrap_content"
-            android:layout_weight="1"
-            android:text="@string/game_difficulty"
-            android:textColor="#283B5B"
-            android:textSize="16sp"
-            android:textStyle="bold" />
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/gameMainMenuButton"
+            android:layout_width="wrap_content"
+            android:layout_height="40dp"
+            android:layout_gravity="start|center_vertical"
+            android:minWidth="0dp"
+            android:minHeight="0dp"
+            android:insetTop="0dp"
+            android:insetBottom="0dp"
+            android:paddingStart="10dp"
+            android:paddingEnd="10dp"
+            android:text="@string/main_menu_arrow"
+            android:textSize="12sp"
+            android:textStyle="bold"
+            android:textColor="@android:color/white"
+            app:backgroundTint="#283B5B"
+            app:cornerRadius="8dp" />
 
         <TextView
             android:id="@+id/game_moves"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
+            android:layout_gravity="center"
             android:text="@string/game_moves"
             android:textColor="#283B5B"
             android:textSize="16sp"
             android:textStyle="bold" />
 
-    </LinearLayout>
+    </FrameLayout>
 
     <TextView
         android:id="@+id/start_word"

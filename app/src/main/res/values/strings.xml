@@ -71,5 +71,9 @@
     <string name="game_complete">Congratulations! You completed the puzzle!</string>
     <string name="game_moves_format">Moves: %1$d</string>
     <string name="word_list_load_error">Unable to load the word list.</string>
+    <string name="main_menu_arrow"> ◀ Main Menu</string>
+    <string name="full_statistics">Full Statistics</string>
+    <string name="comple_logo_description">COMPLE word puzzle logo</string>
+    <string name="duplicate_word">You cannot submit the same word twice in a row!</string>
 
 </resources>

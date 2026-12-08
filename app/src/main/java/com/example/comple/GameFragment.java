@@ -20,6 +20,7 @@ import androidx.navigation.fragment.NavHostFragment;
 
 import com.example.comple.databinding.FragmentGameBinding;
 
+import androidx.navigation.NavController;
 import java.io.BufferedReader;
 import java.io.IOException;
 import java.io.InputStreamReader;
@@ -65,13 +66,31 @@ public class GameFragment extends Fragment {
         // Load the dictionary and begin a random puzzle.
         startGame(savedInstanceState != null);
 
-        // Allow submission using the keyboard Done button.
+        // keyboard fix
         binding.wordInput.setOnEditorActionListener((v, actionId, event) -> {
-            if (actionId == EditorInfo.IME_ACTION_DONE) {
-                submitGuess();
+
+            if (actionId == EditorInfo.IME_ACTION_DONE && event == null) {
+
+                String input = binding.wordInput.getText().toString().trim();
+
+                // Ignore empty submissions.
+                if (!input.isEmpty()) {
+                    submitGuess();
+                }
+
                 return true;
             }
+
             return false;
+        });
+
+        // Return to the main menu without ending the current puzzle.
+        binding.gameMainMenuButton.setOnClickListener(v -> {
+            NavController navController = NavHostFragment.findNavController(this);
+
+            if (!navController.popBackStack(R.id.mainMenuFragment, false)) {
+                navController.navigate(R.id.mainMenuFragment);
+            }
         });
 
         // Allow submission using the Submit button.
@@ -157,16 +176,17 @@ public class GameFragment extends Fragment {
         binding.startWordText.setText(startingWord);
         binding.targetWordText.setText(targetWord);
 
-        // Display the starting word in the ladder.
+        // Clear the previous word ladder.
         binding.wordLadderContainer.removeAllViews();
+
         addWordToHistory(startingWord);
 
-        // Clear previous gameplay information.
-        binding.wordLadderContainer.removeAllViews();
         binding.wordInput.setText("");
         binding.submitWordButton.setEnabled(true);
 
         updateGuessCount();
+
+        saveProgress();
     }
 
     // Validate the player's submitted word.
@@ -182,13 +202,19 @@ public class GameFragment extends Fragment {
                 .trim()
                 .toUpperCase(Locale.ROOT);
 
-        // Check that the input contains exactly four letters.
+        // check the input contains exactly four letters.
         if (!WordValidator.isFourLetterWord(newWord)) {
             showMessage(R.string.invalid_four_letter_word);
             return;
         }
 
-        // Check that the word exists in the dictionary.
+        // prevent submitting the current word again.
+        if (newWord.equalsIgnoreCase(currentWord)) {
+            showMessage(R.string.duplicate_word);
+            return;
+        }
+
+        // check the word exists in the dictionary.
         if (!WordValidator.isValidWord(newWord, dictionary)) {
             showMessage(R.string.invalid_dictionary_word);
             return;

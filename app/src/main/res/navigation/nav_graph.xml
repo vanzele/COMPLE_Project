@@ -53,6 +53,10 @@
             android:id="@+id/action_resultsFragment_to_gameFragment"
             app:destination="@id/gameFragment" />
 
+        <action
+            android:id="@+id/action_resultsFragment_to_statisticsFragment"
+            app:destination="@id/statisticsFragment" />
+
     </fragment>
 
     <fragment

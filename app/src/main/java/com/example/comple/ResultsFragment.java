@@ -76,6 +76,13 @@ public class ResultsFragment extends Fragment {
             navController.navigate(R.id.action_resultsFragment_to_gameFragment, args);
         });
 
+        // view stats after game
+        binding.fullStatisticsButton.setOnClickListener(v -> {
+            NavController navController = NavHostFragment.findNavController(this);
+
+            navController.navigate(R.id.action_resultsFragment_to_statisticsFragment);
+        });
+
 
         // Return to Main Menu
         binding.resultsMainMenuButton.setOnClickListener(v -> {

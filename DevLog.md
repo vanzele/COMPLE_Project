@@ -13,12 +13,12 @@
 
 | Task | Description | Assigned To | Status |
 |------|-------------|-------------|--------|
-| 1 | Game Architecture | Vanzel | IN PROGRESS |
-| 1.5 | Word Validation & Word List | Vanzel | IN PROGRESS |
-| 2 | Starter UI & Game Logic | Jayden, Jaclyn, Rowan | IN PROGRESS |
-| 3 | Persistence & Statistics | Jayden, Jaclyn | Not Started |
-| 4 | Integration & Testing | Vanzel, Rowan | Not Started |
-| 5 | UI Polishing | Jaclyn | Not Started |
+| 1 | Game Architecture | Vanzel | COMPLETE |
+| 1.5 | Word Validation & Word List | Vanzel | COMPLETE |
+| 2 | Starter UI & Game Logic | Jayden, Jaclyn, Rowan | COMPLETE |
+| 3 | Persistence & Statistics | Jayden, Jaclyn | COMPLETE |
+| 4 | Integration & Testing | Vanzel, Rowan | COMPLETE |
+| 5 | UI Polishing | Jaclyn | COMPLETE |
 | 6 | Difficulty Selection (Optional) | Jaclyn, Vanzel | Not Started |
 
 **Status Options:** Not Started / In Progress / Completed / Blocked
@@ -103,6 +103,24 @@ Jayden
 **Next Steps:**
 - Begin implementing game logic
 ---
+
+### Entry 5 — 2026-12-07
+
+**Developer(s):**
+Jaclyn
+
+**Task(s) Worked On:**
+- Updated the game screen to support scrolling when the word ladder contains multiple guesses.
+
+**Challenges Encountered:**
+- N/A
+
+**Testing & Verification:**
+- Tested app by guessing many words. Confirm app automatically scrolls when too many words on screen.
+**Next Steps:**
+- 
+---
+
 
 ## Major Milestones
 

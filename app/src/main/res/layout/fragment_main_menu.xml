@@ -31,6 +31,15 @@
         android:textColor="#456B91"
         android:gravity="center"
         android:layout_marginBottom="48dp" />
+    <ImageView
+        android:id="@+id/compleLogo"
+        android:layout_width="180dp"
+        android:layout_height="180dp"
+        android:layout_gravity="center"
+        android:layout_marginBottom="16dp"
+        android:src="@drawable/comple_icon"
+        android:contentDescription="@string/comple_logo_description"
+        android:scaleType="fitCenter" />
 
     <com.google.android.material.button.MaterialButton
         android:id="@+id/playGameButton"

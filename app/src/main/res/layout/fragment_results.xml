@@ -140,6 +140,20 @@
             android:layout_marginBottom="12dp" />
 
         <com.google.android.material.button.MaterialButton
+            android:id="@+id/fullStatisticsButton"
+            android:layout_width="match_parent"
+            android:layout_height="60dp"
+            android:text="@string/full_statistics"
+            android:textColor="#283B5B"
+            android:textSize="16sp"
+            android:textStyle="bold"
+            app:backgroundTint="#FFFFFF"
+            app:strokeColor="#456B91"
+            app:strokeWidth="2dp"
+            app:cornerRadius="12dp"
+            android:layout_marginBottom="12dp" />
+
+        <com.google.android.material.button.MaterialButton
             android:id="@+id/resultsMainMenuButton"
             android:layout_width="match_parent"
             android:layout_height="60dp"

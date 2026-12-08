@@ -251,6 +251,10 @@ public class GameFragment extends Fragment {
         wordView.setPadding(8, 12, 8, 12);
 
         binding.wordLadderContainer.addView(wordView);
+
+        binding.wordLadderScrollView.post(() ->
+                binding.wordLadderScrollView.fullScroll(View.FOCUS_DOWN)
+        );
     }
 
     // Display a short message to the player.

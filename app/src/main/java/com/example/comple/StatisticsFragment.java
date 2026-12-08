@@ -65,8 +65,10 @@ public class StatisticsFragment extends Fragment {
 
         binding.averageMovesText.setText(String.format(Locale.US, "%.1f", averageMoves));
 
-        // Not tracked yet
-        binding.bestStreakText.setText("N/A");
+        // Display the player's highest consecutive perfect-game streak.
+        int bestStreak = prefs.getInt("bestStreak", 0);
+
+        binding.bestStreakText.setText(String.valueOf(bestStreak));
     }
 
 

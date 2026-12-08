@@ -342,14 +342,32 @@ public class GameFragment extends Fragment {
         editor.putInt("bestMoves", bestMoves);
 
 
-        // Count games completed in the minimum moves
+        // Load perfect game and streak statistics.
         int perfectGames = prefs.getInt("perfectGames", 0);
+        int currentStreak = prefs.getInt("currentStreak", 0);
+        int bestStreak = prefs.getInt("bestStreak", 0);
 
+        // Check whether the player completed the puzzle in minimum moves.
         if (minimumMoves >= 0 && guessCount == minimumMoves) {
+
             perfectGames++;
+            currentStreak++;
+
+            // Save the highest streak achieved.
+            if (currentStreak > bestStreak) {
+                bestStreak = currentStreak;
+            }
+
+        } else {
+
+            // Completing a puzzle with extra moves breaks the streak.
+            currentStreak = 0;
         }
 
+// Save the updated statistics.
         editor.putInt("perfectGames", perfectGames);
+        editor.putInt("currentStreak", currentStreak);
+        editor.putInt("bestStreak", bestStreak);
 
 
         editor.apply();

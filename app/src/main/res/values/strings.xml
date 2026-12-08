@@ -62,7 +62,7 @@
     <string name="bottom_nav_help_item">Help</string>
     <string name="bottom_nav_game_item">Game</string>
     <string name="bottom_nav_stats_item">Statistics</string>
-    <string name="result_best_moves">Best Moves</string>
+    <string name="result_best_moves">Minimum Moves</string>
     <string name="best_moves_placeholder">0</string>
 
     <string name="invalid_four_letter_word">Please enter a valid four-letter word.</string>

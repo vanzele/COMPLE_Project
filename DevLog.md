@@ -6,7 +6,7 @@
 - **Repository:** https://github.com/vanzele/COMPLE_Project
 - **Team:** Vanzel Essien, Jaclyn Pham, Jayden Danquah, Rowan Sharwood
 - **Platform:** Android (Java)
-- **Last Updated:** 2026-12-02
+- **Last Updated:** 2026-12-08
 ---
 
 ## Development Progress
@@ -104,7 +104,31 @@ Jayden
 - Begin implementing game logic
 ---
 
-### Entry 5 — 2026-12-07
+### Entry 5 — 2026-12-06
+
+**Developer(s):**
+Vanzel
+
+**Task(s) Worked On:**
+- fixed issue where end of game doesnt take player to results fragment
+- extended valid words list
+- added code_min_moves as a list of starting words and their minimum required guesses
+- Implemented data and game persistence via SharedPreference
+
+**Challenges Encountered:**
+- N/A
+
+**Testing & Verification:**
+- Ran app and verified new valid words were accepted, and minimum required guesses displayed during results screen.
+- Tested data persistence through statistics screen, and game persistence by closing game and ensuring saved states.
+
+**Next Steps:**
+- Polish UI
+- Implement screen scrolling for high guess rounds
+- potentially futher expand valid word list
+---
+
+### Entry 6 — 2026-12-07
 
 **Developer(s):**
 Jaclyn
@@ -127,12 +151,14 @@ Jaclyn
 | Milestone | Completion Date | Status |
 |-----------|-----------------|--------|
 | Project Architecture Established | 11-18-2026 | COMPLETE |
-| Word List & Validation Implemented | TBD | IN PROGRESS |
-| Core Game Functional | TBD | Pending |
-| Room Database Integrated | TBD | Pending |
-| Integration Testing Completed | TBD | Pending |
-| Final Release | TBD | Pending |
+| Word List & Validation Implemented | 12-03-2026 | COMPLETE |
+| Core Game Functional | 12-03-2026 | COMPLETE |
+| Shared Preference  Interated | 12-05-2026 | COMPLETE |
+| Integration Testing Completed | 12-07-2026 | COMPLETE |
+| Final Release | 12-08-2026 | IN-PROGRESS |
 
 ---
 
 ## Notes & Decisions
+- Decided to scrap the difficulty system for a future project goal
+- Decided to not incorperate a BFS algorithm into application due to high cost and time complexity

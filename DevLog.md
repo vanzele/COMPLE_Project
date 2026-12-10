@@ -1,4 +1,3 @@
-
 # Development Log — COMPLE
 
 ## Project Information
@@ -6,7 +5,7 @@
 - **Repository:** https://github.com/vanzele/COMPLE_Project
 - **Team:** Vanzel Essien, Jaclyn Pham, Jayden Danquah, Rowan Sharwood
 - **Platform:** Android (Java)
-- **Last Updated:** 2026-12-08
+- **Last Updated:** 2026-12-10
 ---
 
 ## Development Progress
@@ -104,7 +103,31 @@ Jayden
 - Begin implementing game logic
 ---
 
-### Entry 5 — 2026-12-06
+### Entry 5 — 2026-12-03
+
+**Developer(s):**
+Rowan
+
+**Task(s) Worked On:**
+- Implemented core game logic in GameFragment
+- Added random starting word selection, word submissions, move counting, and word ladder progression
+- Implemented word validation to ensure each guess is a valid four-letter word and only changes one letter
+- Added checks to prevent players from submitting the same word twice in a row
+
+**Challenges Encountered:**
+- Merge conflicts caused by Gradle-generated files
+- Issues with submitting words using the emulator keyboard
+
+**Testing & Verification:**
+- Ran app and tested valid and invalid word submissions
+- Verified move counter and word ladder update correctly after each valid guess
+
+**Next Steps:**
+- Integrate results and statistics functionality
+- Further expand valid word list
+---
+
+### Entry 6 — 2026-12-06
 
 **Developer(s):**
 Vanzel
@@ -128,7 +151,7 @@ Vanzel
 - potentially futher expand valid word list
 ---
 
-### Entry 6 — 2026-12-07
+### Entry 7 — 2026-12-07
 
 **Developer(s):**
 Jaclyn
@@ -142,7 +165,63 @@ Jaclyn
 **Testing & Verification:**
 - Tested app by guessing many words. Confirm app automatically scrolls when too many words on screen.
 **Next Steps:**
-- 
+- Continue polishing UI
+- Further expand valid word list
+- Final integration and testing
+---
+
+### Entry 8 — 2026-12-08
+
+**Developer(s):**
+Rowan
+
+**Task(s) Worked On:**
+- Polished UI and updated bottom navigation colors
+- Added main menu button to game screen
+- Adjusted positioning of move counter
+- Imported application icon designed by Jaclyn
+- Added current and best streak functionality
+- Added full statistics button to results screen
+- Addressed minor keyboard and gameplay state issues
+
+**Challenges Encountered:**
+- Game progress resetting when rotating device
+- Difficulty getting streak values to update correctly
+
+**Testing & Verification:**
+- Tested gameplay and navigation between screens
+- Verified game progress is preserved when rotating device
+- Tested streak functionality by completing multiple games
+
+**Next Steps:**
+- Further expand valid word list
+- Final UI adjustments and testing
+---
+
+### Entry 9 — 2026-12-10
+
+**Developer(s):**
+Rowan
+
+**Task(s) Worked On:**
+- Expanded valid word list to approximately 3,000 words
+- Updated README with game information and installation instructions
+- Added main menu button to help screen
+- Made final adjustments to starting words and minimum move values
+- Worked on final project report and documentation
+
+**Challenges Encountered:**
+- Minimum moves displaying N/A for a starting word
+- Ensuring final word lists were consistent with each other
+
+**Testing & Verification:**
+- Tested additional valid words during gameplay
+- Tested game completion and results screen
+
+**Next Steps:**
+- Generate final APK
+- Finalize project report and submit application
+- Final release (v1.0) ready for submission
 ---
 
 
@@ -155,10 +234,10 @@ Jaclyn
 | Core Game Functional | 12-03-2026 | COMPLETE |
 | Shared Preference  Interated | 12-05-2026 | COMPLETE |
 | Integration Testing Completed | 12-07-2026 | COMPLETE |
-| Final Release | 12-08-2026 | IN-PROGRESS |
+| Final Release | 12-10-2026 | IN-PROGRESS |
 
 ---
 
 ## Notes & Decisions
 - Decided to scrap the difficulty system for a future project goal
-- Decided to not incorperate a BFS algorithm into application due to high cost and time complexity
+- Decided to not incorperate a full, program-ran BFS algorithm into application due to high cost and time complexity
